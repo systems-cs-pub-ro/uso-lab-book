@@ -10,14 +10,14 @@ jobs:
     name: Build documentation
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v6.0.2
       - name: Install native dependencies
         run: sudo apt-get update -y && sudo apt-get install -y ditaa graphviz python3-setuptools
       - name: Install pip dependencies
         run: sudo pip3 install -r requirements.txt
       - name: Build documentation
         run: make html
-      - uses: actions/upload-artifact@v1
+      - uses: actions/upload-artifact@v6.0.0
         with:
           name: docs
           path: build
